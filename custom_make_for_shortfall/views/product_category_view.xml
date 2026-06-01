@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_category_form_view_inherit_shortfall" model="ir.ui.view">
+        <field name="name">product.category.form.inherit.shortfall</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='logistics']" position="after">
+                <group string="Manufacturing Automation"
+                       attrs="{'invisible': [('shortfall_config_level', 'not in', ['category', 'both'])]}">
+                    <field name="is_make_for_shortfall"/>
+                </group>
+                <field name="shortfall_config_level" invisible="1"/>
+            </xpath>
+            </field>
+    </record>
+</odoo>

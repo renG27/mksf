@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_job_order_user,job.order.user,model_job_order,base.group_user,1,1,1,1
+access_job_order_cost_line_user,job.order.cost.line.user,model_job_order_cost_line,base.group_user,1,1,1,1

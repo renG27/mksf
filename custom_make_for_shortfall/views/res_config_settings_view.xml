@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_shortfall" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.shortfall</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="stock.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@data-key='stock']" position="inside">
+                <h2 id="shortfall_automation_title">Make for Shortfall Automation</h2>
+                <div class="row mt16 o_settings_container" id="shortfall_automation_settings">
+
+                    <div class="col-12 col-lg-6 o_setting_box">
+                        <div class="o_setting_right_pane">
+                            <label for="shortfall_activation_level"/>
+                            <div class="text-muted">
+                                Configure where to enable the automatic MO creation feature.
+                            </div>
+                            <div class="content-group">
+                                <div class="mt16">
+                                    <field name="shortfall_activation_level" class="o_light_label" widget="radio"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-lg-6 o_setting_box">
+                        <div class="o_setting_right_pane">
+                            <label for="shortfall_location_policy" string="Location Search Policy (Radar)"/>
+                            <div class="text-muted">
+                                Kebijakan pencarian sisa stok komponen di gudang.
+                            </div>
+                            <div class="content-group">
+                                <div class="mt16">
+                                    <field name="shortfall_location_policy" class="o_light_label" widget="radio"/>
+                                </div>
+                                <div class="mt8">
+                                    <label for="shortfall_location_ids" class="o_light_label" string="Selected Locations"/>
+                                    <field name="shortfall_location_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-12 col-lg-6 o_setting_box" id="mto_shortfall_setting">
+                    <div class="o_setting_left_pane">
+                        <field name="enable_mto_shortfall_so"/>
+                    </div>
+                    <div class="o_setting_right_pane">
+                        <label for="enable_mto_shortfall_so"/>
+                        <div class="text-muted">
+                            Otomatis jalankan logika Shortfall (SPB &amp; PR) jika Manufacturing Order (MO) tercipta dari Sales Order (MTO).
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_job_order_form" model="ir.ui.view">
+        <field name="name">job.order.form</field>
+        <field name="model">job.order</field>
+        <field name="arch" type="xml">
+            <form string="Job Order">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <div>
+                        <label for="description"/>
+                        <field name="description"/>
+                    </div>
+                    
+                    <notebook>
+                        <page string="Sales">
+                            <field name="sale_order_ids" readonly="1"/>
+                        </page>
+                        <page string="Manufacturing">
+                            <field name="production_ids" readonly="1"/>
+                        </page>
+                        <page string="Cost Production" name="cost_production">
+                            <header>
+                                <button name="action_calculate_production_cost" 
+                                        type="object" 
+                                        string="Calculate Production Cost" 
+                                        class="btn-primary"/>
+                            </header>
+                            <field name="cost_production_line_ids" readonly="1">
+                                <!-- Menambahkan dekorasi warna: 
+                                     - warning: untuk barang tambahan di luar BOM
+                                     - muted (opsional): untuk barang jadi (level 0) -->
+                                <tree decoration-warning="is_extra_item == True" decoration-muted="level == 0">
+                                    <field name="product_id" decoration-bf="1"/>
+                                    <field name="is_extra_item" string="Extra Item" optional="show"/>
+                                    <field name="bom_qty" string="BoM Qty"/>
+                                    <field name="consumed_qty" string="Consumed Qty"/>
+                                    <field name="product_uom_id" string="UoM"/>
+                                    <field name="raw_product_cost" string="Unit Cost" widget="monetary"/>
+                                    <field name="real_cost" widget="monetary"/>
+                                    <field name="level" invisible="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Purchase Requests">
+                            <field name="purchase_request_ids" readonly="1"/>
+                        </page>
+                        <page string="Transfers">
+                            <field name="picking_ids" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_job_order_tree" model="ir.ui.view">
+        <field name="name">job.order.tree</field>
+        <field name="model">job.order</field>
+        <field name="arch" type="xml">
+            <tree string="Job Orders">
+                <field name="name"/>
+                <field name="create_date" string="Created On" optional="show"/>
+                <field name="source_document" widget="reference" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_view_job_order" model="ir.actions.act_window">
+        <field name="name">Job Orders</field>
+        <field name="res_model">job.order</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_job_order"
+              name="Job Orders"
+              parent="mrp.menu_mrp_root"
+              action="action_view_job_order"
+              sequence="50"/>
+</odoo>

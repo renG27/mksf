@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_inherit_mrp_smart_button" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.mrp</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button class="oe_stat_button"
+                        type="object"
+                        name="action_view_productions"
+                        icon="fa-cogs"
+                        attrs="{'invisible': [('production_count', '=', 0)]}">
+                    <field name="production_count" widget="statinfo" string="Manufacturing"/>
+                </button>
+            </div>
+            
+            <field name="partner_id" position="after">
+                <field name="manufacturing_action" widget="radio" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                
+                <field name="job_order" 
+                       attrs="{
+                           'invisible': [('manufacturing_action', '!=', 'create_new')], 
+                           'readonly': [('state', '!=', 'draft')]
+                       }"/>
+                
+                <field name="job_order_id" 
+                       options="{'no_create': True}"
+                       attrs="{
+                           'invisible': [('manufacturing_action', '!=', 'use_existing')], 
+                           'required': [('manufacturing_action', '=', 'use_existing')],
+                           'readonly': [('state', '!=', 'draft')]
+                       }"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_order_tree_inherit_job_order" model="ir.ui.view">
+        <field name="name">sale.order.tree.inherit.job.order</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="job_order_id"/>
+            </field>
+        </field>
+    </record>
+</odoo>
